@@ -165,8 +165,6 @@ function validateSemanticConsistency(
   return result;
 }
 
-// Erros não-retryable: schema inválido ou JSON malformado.
-// Demais erros (rede, timeout, 5xx) são elegíveis para retry.
 function isRetryableError(error: unknown): boolean {
   if (error instanceof ZodError) return false;
   if (error instanceof SyntaxError) return false;
